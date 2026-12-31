@@ -15,6 +15,15 @@ test('Monarch location pages are generated with unique indexable local bindings'
     assert.match(html,new RegExp(`data-seo-location="${slug}"`));
     assert.match(html,/data-location-preset/);
     assert.match(html,/FAQPage/);
+    const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    for (const value of [title, description]) {
+      assert.equal(value?.split('Chris Izworski').length,2,slug);
+    }
+    for (const [attr,prefix] of [['name','twitter'],['property','og']]) {
+      assert.ok(html.includes(`<meta ${attr}="${prefix}:title" content="${title}"`),slug);
+      assert.ok(html.includes(`<meta ${attr}="${prefix}:description" content="${description}"`),slug);
+    }
     assert.doesNotMatch((html.match(/<meta name="robots"[^>]*>/i)||[''])[0],/noindex/i);
   }
 });
