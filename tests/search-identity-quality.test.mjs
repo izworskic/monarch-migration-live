@@ -4,8 +4,12 @@ import fs from 'node:fs';
 const html=fs.readFileSync('public/index.html','utf8');
 
 test('million impressions intent-first Monarch metadata is concise, aligned, and indexable',()=>{
- const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
- assert.equal(title,'Monarch Migration Map Today: Recent Sightings & Timing');
+ // The written, intent-first title is measured on its own. The page title then names the maker,
+ // as every tool in the chrisizworski.com Tools feed does (owner decision, 2026-12-30).
+ const published=html.match(/<title>([^<]+)<\/title>/)?.[1];
+ const byline=' | Chris Izworski';
+ assert.equal(published,'Monarch Migration Map Today: Recent Sightings & Timing'+byline);
+ const title=published.slice(0,-byline.length);
  assert.ok(title.length>=25&&title.length<=65);
  assert.match(html,new RegExp('<meta property="og:title" content="'+title+'"'));
  assert.match(html,new RegExp('<meta name="twitter:title" content="'+title+'"'));
