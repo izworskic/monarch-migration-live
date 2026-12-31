@@ -1,7 +1,7 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
-  "buildCommand": "npm run vercel-build && node scripts/inject-network-ads.mjs public",
+  "buildCommand": "npm run vercel-build && node scripts/inject-network-ads.mjs public && node scripts/credit-tools.mjs",
   "outputDirectory": "public",
   "functions": {
     "api/context.js": {
