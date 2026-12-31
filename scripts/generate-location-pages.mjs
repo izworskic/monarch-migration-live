@@ -66,12 +66,16 @@ for(const loc of locations){
     {q:`When is monarch migration strongest around ${loc.short}?`,a:'Migration timing varies by latitude, season and weather. This page shows the local historical timing window and updates the decision with current observations and National Weather Service conditions.'},
     {q:`Are the sightings on this page a monarch population count?`,a:'No. Recent sightings are licensed community-science occurrence records. Observation effort varies, so records are kept separate from the modeled Migration Pulse and from formal population surveys.'}
   ];
+  const shareTitle = esc(loc.title + ' | Chris Izworski');
+  const shareDescription = esc(loc.description + ' By Chris Izworski.');
   let h=source;
-  h=h.replace(/<title>[\s\S]*?<\/title>/i,`<title>${esc(loc.title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*"\s*\/>/i,`<meta name="description" content="${esc(loc.description)}" />`)
+  h=h.replace(/<title>[\s\S]*?<\/title>/i,`<title>${shareTitle}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/i,`<meta name="description" content="${shareDescription}" />`)
     .replace(/<link rel="canonical" href="[^"]*"\s*\/>/i,`<link rel="canonical" href="${canonical}" />`)
-    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/i,`<meta property="og:title" content="${esc(loc.title)}" />`)
-    .replace(/<meta property="og:description" content="[^"]*"\s*\/>/i,`<meta property="og:description" content="${esc(loc.description)}" />`)
+    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/i,`<meta property="og:title" content="${shareTitle}" />`)
+    .replace(/<meta property="og:description" content="[^"]*"\s*\/>/i,`<meta property="og:description" content="${shareDescription}" />`)
+    .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/i,`<meta name="twitter:title" content="${shareTitle}">`)
+    .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/i,`<meta name="twitter:description" content="${shareDescription}">`)
     .replace(/<meta property="og:url" content="[^"]*"\s*\/>/i,`<meta property="og:url" content="${canonical}" />`)
     .replace(/<h1>MONARCH<br><span>MIGRATION LIVE<\/span><\/h1>/i,`<h1>MONARCHS IN<br><span>${esc(loc.short.toUpperCase())}</span></h1>`);
   if(!/meta name="robots"/i.test(h)) h=h.replace('</head>','  <meta name="robots" content="index,follow,max-image-preview:large" />\n</head>');
